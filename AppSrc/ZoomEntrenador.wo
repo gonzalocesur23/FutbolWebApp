@@ -7,6 +7,8 @@ Use cWebPanel.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
+Use cWebButton.pkg
+Use sql.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
@@ -71,6 +73,8 @@ Object oZoomEntrenador is a cWebView
             Set peLabelPosition to lpTop
             Set psLabel to "Nombre"
             Set pbPromptButton to True
+            
+        
 
 // ToDo: Fill in the from-child parent Select view object name for navigate forward
 //            WebRegisterPath ntNavigateForward oSelectView
@@ -79,6 +83,31 @@ Object oZoomEntrenador is a cWebView
                 Send NavigatePath
             End_Procedure
         End_Object 
+        
+            Object oDespedir_btn is a cWebButton
+                Set piColumnSpan to 6
+                Set piColumnIndex to 0
+                Set psCaption to "Despedir"
+
+            Procedure OnClick
+                Handle hoSQL hdbc hstmt
+                Integer iIdEntrenador
+
+        Get Field_Current_Value of oentrenador_DD Field entrenador.ID to iIdEntrenador
+        If (iIdEntrenador > 0) Begin
+            Get Create (RefClass(cSQLHandleManager)) to hoSQL
+            Get SQLFileConnect of hoSQL entrenador.File_Number to hdbc
+            Get SQLOpen of hdbc to hstmt
+            Send SQLExecDirect of hstmt ("UPDATE entrenador SET EquipoID = NULL WHERE ID = " + String(iIdEntrenador))
+            Send SQLClose of hstmt
+            Send SQLDisconnect of hdbc
+            Send Destroy of hoSQL
+            Send Clear of oequipo_DD
+            Send Request_Find of oentrenador_DD EQ entrenador.File_Number 1
+            End
+                 End_Procedure
+            End_Object
+                      
     End_Object 
 
     Object oActionGroup is a cWebMenuGroup
