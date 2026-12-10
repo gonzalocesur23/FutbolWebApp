@@ -15,6 +15,7 @@ Use cequipoDataDictionary.dd
 
 Object oSelectEquipo is a cWebView
     Set psCaption to "SelectEquipo"
+    
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtSelect
     Set piColumnCount to 12

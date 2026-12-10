@@ -7,10 +7,11 @@ Use cWebPanel.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
+Use cWebCombo.pkg
+Use cWebButton.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
-Use cWebButton.pkg
 
 Object oZoomEquipo is a cWebView
     Set piColumnCount to 12
@@ -25,11 +26,11 @@ Object oZoomEquipo is a cWebView
     End_Object 
 
     Object oequipo_DD is a cequipoDataDictionary
-        Set DDO_Server To oliga_DD
+        Set DDO_Server to oliga_DD
     End_Object 
 
-    Set Main_DD To oequipo_DD
-    Set Server  To oequipo_DD
+    Set Main_DD to oequipo_DD
+    Set Server  to oequipo_DD
 
 
     Object oWebMainPanel is a cWebPanel
@@ -44,23 +45,32 @@ Object oZoomEquipo is a cWebView
             Set psLabel to "Nombre"
         End_Object 
 
-        Object oligaNombre is a cWebForm
-            Entry_Item liga.Nombre
+       Object oligaNombre is a cWebCombo
+            Entry_Item equipo.LigaID
             Set piColumnSpan to 12
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
-            Set psLabel to "Nombre"
-            Set pbPromptButton to True
-            WebRegisterPath ntNavigateForward oSelectLiga
+            Set psLabel to "Liga"
+            Set pbServerOnChange to True
 
-// ToDo: Fill in the from-child parent Select view object name for navigate forward
-//            WebRegisterPath ntNavigateForward oSelectView
+            Procedure OnFill
+                Forward Send OnFill
+                Clear liga
+                Find ge liga by Index.1
+                While (Found)
+                    Send AddComboItem (String(liga.ID)) liga.Nombre
+                    Find gt liga by Index.1
+                Loop
+            End_Procedure
 
-            Procedure OnPrompt
-                Send NavigatePath
+            Procedure OnChange String sNewValue String sOldValue
+                Clear liga
+                Move (Integer(sNewValue)) to liga.ID
+                Send Request_Find of oliga_DD EQ liga.File_Number 1
             End_Procedure
         End_Object 
-    End_Object 
+        
+   End_Object     
 
     Object oActionGroup is a cWebMenuGroup
 
@@ -164,4 +174,4 @@ Object oZoomEquipo is a cWebView
     End_Procedure
 
 
-End_Object 
+End_Object

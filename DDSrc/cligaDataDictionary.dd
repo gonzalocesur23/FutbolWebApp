@@ -11,7 +11,7 @@ Class cligaDataDictionary is a DataDictionary
         Set Main_File to liga.File_Number
         Set Key_Field_State Field liga.id to True
         Set Field_Option Field liga.Nombre DD_DISPLAYONLY to True
-        Set Field_Option Field liga.Nombre DD_REQUIRED to True
+      //Set Field_Option Field liga.Nombre DD_REQUIRED to True
         Set Add_Client_File to equipo.File_Number
 
         Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
