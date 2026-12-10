@@ -1,7 +1,13 @@
 ﻿Use DataDict.pkg
 
+
 Open entrenador
 Open equipo
+
+Object oNacionalidad_VT is a CodeValidationTable
+    Set Type_Value to "NACION"
+    Set Allow_Blank_State to True
+End_Object
 
 Class centrenadorDataDictionary is a DataDictionary
     
@@ -9,6 +15,8 @@ Class centrenadorDataDictionary is a DataDictionary
         Forward Send Construct_Object
        
         Set Main_File to entrenador.File_Number
+        
+        Set Field_Value_Table Field entrenador.Nacionalidad to oNacionalidad_VT
         
         Set Key_Field_State Field entrenador.id to True
         Set Field_Option Field entrenador.Nombre DD_DISPLAYONLY to True

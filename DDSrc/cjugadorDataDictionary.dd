@@ -1,8 +1,16 @@
 ﻿Use DataDict.pkg
 
+
 Open jugador
 Open jugadorposicion
 Open equipo
+Open CodeType
+Open CodeMast
+
+Object oJugadorNacionalidad_VT is a CodeValidationTable
+    Set Type_Value to "NACION"
+    Set Allow_Blank_State to True
+End_Object
 
 Class cjugadorDataDictionary is a DataDictionary
     
@@ -10,6 +18,9 @@ Class cjugadorDataDictionary is a DataDictionary
         Forward Send Construct_Object
         
         Set Main_File to jugador.File_Number
+        
+        Set Field_Value_Table Field jugador.Nacionalidad to oJugadorNacionalidad_VT
+        
         Set Key_Field_State Field jugador.id to True
         Set Field_Option Field jugador.Nombre DD_DISPLAYONLY to True
         Set Field_Option Field jugador.Apellido DD_DISPLAYONLY to True
@@ -23,6 +34,8 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+        
+        
 
     End_Procedure
 
