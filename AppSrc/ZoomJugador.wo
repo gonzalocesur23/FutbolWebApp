@@ -108,9 +108,12 @@ Object oZoomJugador is a cWebView
         
          Object oVerPosiciones_btn is a cWebButton
            Set piColumnSpan to 6
+           Set piColumnIndex to 0
            Set psCaption to "Ver Posiciones"
            Set pbRender to True
            Set pbEnabled to True
+           WebSetResponsive piColumnSpan rmMobile to 2
+           WebSetResponsive piColumnIndex rmMobile to 0
 
           WebRegisterPath ntNavigateForward oSelectPosicion
 
@@ -122,7 +125,9 @@ Object oZoomJugador is a cWebView
          Object oBtnEditarPosiciones is a cWebButton
             Set psCaption to "Editar Posiciones"
             Set piColumnSpan to 6
-            Set piColumnIndex to 0
+            Set piColumnIndex to 6
+            WebSetResponsive piColumnSpan rmMobile to 2
+            WebSetResponsive piColumnIndex rmMobile to 2
             
             WebRegisterPath ntNavigateForward oSelectJugadorPosicion
 
