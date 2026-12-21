@@ -1,0 +1,161 @@
+﻿// C:\fork\FutbolWebApp\AppSrc\SubirFiles.wo
+// SubirFiles
+//
+
+Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebGroup.pkg
+Use cWebLabel.pkg
+Use cWebFileUploadButton.pkg
+Use cWebDragDropFileHelper.pkg
+
+Object oSubirFiles is a cWebView
+    Set psCaption to "Subir PDFs"
+    Set peWebViewStyle to wvsDrilldown
+    Set piColumnCount to 12
+    Set piMaxWidth to 1024
+
+    // Límite de tamaño: 5 MB en bytes
+    Property Integer piMaxTamanoBytes (5 * 1024 * 1024)
+
+    // Valida tipo MIME (application/pdf), extensión (.pdf) y tamaño máximo
+    Function ValidarArchivo String sFileName Integer iFileSize String sMimeType Returns Boolean
+        String sLowerName sLowerMime
+        Integer iMaxBytes
+
+        Move (Lowercase(Trim(sFileName))) to sLowerName
+        Move (Lowercase(Trim(sMimeType))) to sLowerMime
+        Get piMaxTamanoBytes to iMaxBytes
+
+        If (sLowerMime <> "application/pdf" or Right(sLowerName, 4) <> ".pdf") Begin
+            Send ShowInfoBox "Solo se permiten archivos PDF válidos (application/pdf)." "Archivo no válido"
+            Function_Return False
+        End
+
+        If (iFileSize > iMaxBytes) Begin
+            Send ShowInfoBox "El archivo supera el tamaño máximo permitido de 5 MB." "Tamaño excedido"
+            Function_Return False
+        End
+
+        Function_Return True
+    End_Function
+
+    
+     Function ProcesarSubida String sCarpeta String sFileName Integer iFileSize String sMimeType Returns String
+        String sRutaDestino
+        Boolean bValido bExiste
+
+        Get ValidarArchivo sFileName iFileSize sMimeType to bValido
+        If (not(bValido)) Begin
+            Function_Return ""
+        End
+
+        Move (psHome(phoWorkspace(ghoApplication)) + "\" + sCarpeta + "\" + sFileName) to sRutaDestino
+
+        
+        File_Exist sRutaDestino bExiste
+        If (bExiste) Begin
+            Send ShowInfoBox ('El archivo "' + Trim(sFileName) + '" ya existe en la carpeta "' + sCarpeta + '".') "Archivo duplicado"
+            Function_Return ""
+        End
+
+        Function_Return sRutaDestino
+    End_Function
+
+    Object oWebMainPanel is a cWebPanel
+        Set piColumnCount to 12
+        WebSetResponsive piColumnCount rmMobile to 4
+
+        
+        Object oGroupBlanco is a cWebGroup
+            Set psCaption to "Subir o Arrastrar PDFs a BLANCO"
+            Set piColumnSpan to 6
+            Set piColumnIndex to 0
+            Set piColumnCount to 12
+            Set piHeight to 200
+
+            Object oLblBlanco is a cWebLabel
+                Set piColumnSpan to 12
+            End_Object
+
+            Object oBtnSubirBlanco is a cWebFileUploadButton
+                Set psCaption to "Subir PDF a Blanco"
+                Set piColumnSpan to 12
+                Set psAccept to "application/pdf,.pdf"
+                Set pbMultiFile to True
+
+                Function OnFileUpload String sFileName Integer iFileSize String sMimeType Returns String
+                    String sRuta
+                    Get ProcesarSubida "blanco" sFileName iFileSize sMimeType to sRuta
+                    Function_Return sRuta
+                End_Function
+
+                Procedure OnUploadFinished
+                    Send ShowInfoBox "Subida finalizada en la carpeta 'blanco'." "Listo"
+                End_Procedure
+            End_Object
+        End_Object
+
+        
+        Object oGroupNegro is a cWebGroup
+            Set psCaption to "Subir o Arrastrar PDFs a NEGRO"
+            Set piColumnSpan to 6
+            Set piColumnIndex to 6
+            Set piColumnCount to 12
+            Set piHeight to 200
+
+            Object oLblNegro is a cWebLabel
+                Set piColumnSpan to 12
+            End_Object
+
+            Object oBtnSubirNegro is a cWebFileUploadButton
+                Set psCaption to "Subir PDF a Negro"
+                Set piColumnSpan to 12
+                Set psAccept to "application/pdf,.pdf"
+                Set pbMultiFile to True
+
+                Function OnFileUpload String sFileName Integer iFileSize String sMimeType Returns String
+                    String sRuta
+                    Get ProcesarSubida "negro" sFileName iFileSize sMimeType to sRuta
+                    Function_Return sRuta
+                End_Function
+
+                Procedure OnUploadFinished
+                    Send ShowInfoBox "Subida finalizada en la carpeta 'negro'." "Listo"
+                End_Procedure
+            End_Object
+        End_Object
+
+       
+        Object oFileDropHelper is a cWebDragDropFileHelper
+            Set psAccept to "application/pdf,.pdf"
+
+            Send RegisterDropTarget oGroupBlanco C_WebDropOnControl
+            Send RegisterDropTarget oGroupNegro C_WebDropOnControl
+
+            Function OnFileDrop String sFileName Integer iBytes String sMime Handle hoDropTarget WebDropPosition eDropPosition Returns String
+                String sCarpeta sRuta
+
+                If (hoDropTarget = oGroupBlanco) Begin
+                    Move "blanco" to sCarpeta
+                End
+                Else If (hoDropTarget = oGroupNegro) Begin
+                    Move "negro" to sCarpeta
+                End
+                Else Begin
+                    Function_Return ""
+                End
+
+                Get ProcesarSubida sCarpeta sFileName iBytes sMime to sRuta
+                Function_Return sRuta
+            End_Function
+
+            Procedure OnFileFinished String sFileName String sLocalPath
+                Forward Send OnFileFinished sFileName sLocalPath
+                Send ShowInfoBox ("PDF subido correctamente: " + sFileName) "Listo"
+            End_Procedure
+        End_Object
+
+    End_Object
+
+End_Object

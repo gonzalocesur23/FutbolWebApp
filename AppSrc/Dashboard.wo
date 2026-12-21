@@ -36,9 +36,6 @@ Object oDashboard is a cWebView
             Set pbShowBorder to False
             Set pbShowCaption to False
             Set piColumnCount to 12
-            
-           // Set psCSSClass to "TilesGroup"
-            
            
             Object oTileLiga is a cWebHtmlBox
                 Set pbServerOnClick to True
@@ -62,8 +59,7 @@ Object oDashboard is a cWebView
                 Set psCSSClass to "Tile Dark"
                 Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Equipo</div><div class="Tile_Subtitle"></div></div>'
                 
-    
-               WebRegisterPath ntNavigateForwardCustom oSelectEquipo
+                WebRegisterPath ntNavigateForwardCustom oSelectEquipo
                 
                 Procedure OnClick String sId String sParam
                     Send NavigatePath 
@@ -93,7 +89,7 @@ Object oDashboard is a cWebView
                 Set psCSSClass to "Tile Dark"
                 Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Jugador</div><div class="Tile_Subtitle"></div></div>'
     
-               WebRegisterPath ntNavigateForwardCustom oSelectJugador
+                WebRegisterPath ntNavigateForwardCustom oSelectJugador
                 
                 Procedure OnClick String sId String sParam
                     Send NavigatePath 
@@ -103,18 +99,34 @@ Object oDashboard is a cWebView
             
             Object oTilePosicion is a cWebHtmlBox
                 Set pbServerOnClick to True
-                Set piColumnSpan to 12
+                Set piColumnSpan to 6
                 Set piColumnIndex to 0
                 Set psCSSClass to "Tile Dark"
                 Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Posicion</div><div class="Tile_Subtitle"></div></div>'
     
-               WebRegisterPath ntNavigateForwardCustom oSelectPosicion
+                WebRegisterPath ntNavigateForwardCustom oSelectPosicion
                 
                 Procedure OnClick String sId String sParam
                     Send NavigatePath
                 End_Procedure
                 
             End_Object
+
+            Object oTileSubirFiles is a cWebHtmlBox
+                Set pbServerOnClick to True
+                Set piColumnSpan to 6
+                Set piColumnIndex to 6
+                Set psCSSClass to "Tile LightAlternate"
+                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Subir PDFs</div><div class="Tile_Subtitle"></div></div>'
+    
+                WebRegisterPath ntNavigateForwardCustom oSubirFiles
+                
+                Procedure OnClick String sId String sParam
+                    Send NavigatePath
+                End_Procedure
+                
+            End_Object
+
         End_Object
     
     End_Object

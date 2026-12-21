@@ -1,4 +1,7 @@
-Use cWebResourceManager.pkg
+﻿Use cWebResourceManager.pkg
 
 Object oWebResourceManager is a cWebResourceManager
+    Send RegisterUploadFolder (psHome(phoWorkspace(ghoApplication)) + "\blanco")
+    Send RegisterUploadFolder (psHome(phoWorkspace(ghoApplication)) + "\negro")
+
 End_Object
